@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dinamita Gym | Admin (Demo)</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .adminwrap{max-width:1180px;margin:0 auto;padding:16px}
+    .panel{background:#0f0f12;border:1px solid #23232a;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+    .panel header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #23232a;background:#0a0a0c}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+    th{color:#b5b5b5;text-align:left;font-size:12px;letter-spacing:.3px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+    dialog{border:1px solid #23232a;border-radius:22px;background:#0b0b0d;color:#fff;max-width:720px;width:95vw}
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    .field{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+    .field input,.field select{background:#0f0f12;border:1px solid #23232a;border-radius:14px;padding:12px;color:#fff}
+  </style>
+</head>
+<body>
+  <script>window.DG_WA_NUMBER="5581674592";</script>
+
+  <div class="adminwrap">
+    <a href="index.html" class="btn ghost" style="margin-bottom:12px;display:inline-flex">← Volver a la tienda</a>
+
+    <div id="login" class="panel" style="padding:16px">
+      <h2 style="margin:0 0 8px">Panel Admin (demo)</h2>
+      <div style="color:#b5b5b5;margin-bottom:10px">Contraseña demo: <code>dynamita</code></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="pass" placeholder="Contraseña" type="password" style="flex:1;min-width:220px;background:#0f0f12;border:1px solid #23232a;border-radius:14px;padding:12px;color:#fff"/>
+        <button id="loginBtn" class="btn primary">Entrar</button>
+      </div>
+    </div>
+
+    <div id="adminApp" style="display:none">
+      <div class="panel">
+        <header>
+          <div>
+            <div style="font-weight:950">Dinamita Gym — Admin</div>
+            <div style="color:#b5b5b5;font-size:12px" id="who">Conectado</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn ghost" id="clearDemo">Limpiar pedidos/carrito</button>
+            <button class="btn primary" id="newProd">+ Nuevo producto</button>
+          </div>
+        </header>
+
+        <div class="grid2" style="padding:12px">
+          <div class="panel" style="border-radius:22px">
+            <header><div style="font-weight:950">Productos</div></header>
+            <div style="overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Producto</th><th>Categoría</th><th style="text-align:right">Precio</th><th style="text-align:center">Stock</th><th style="text-align:right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="prodBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" style="border-radius:22px">
+            <header><div style="font-weight:950">Pedidos</div></header>
+            <div style="overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio</th><th>Cliente</th><th>Entrega</th><th style="text-align:right">Total</th><th>Estado</th><th style="text-align:right">Ver</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dialog id="modal">
+        <form id="mForm" method="dialog">
+          <h3 id="mTitle" style="margin:0 0 10px">Producto</h3>
+          <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">ID</label><input name="id" required/></div>
+          <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Nombre</label><input name="name" required/></div>
+          <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Marca</label><input name="brand"/></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Categoría</label>
+              <select name="category">
+                <option>Suplementos</option>
+                <option>Accesorios deportivos</option>
+                <option>Ropa</option>
+              </select>
+            </div>
+            <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Subcategoría</label><input name="subcat" placeholder="Ej. Proteínas"/></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Precio</label><input name="price" type="number" step="1" min="0"/></div>
+            <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Stock</label><input name="stock" type="number" step="1" min="0"/></div>
+          </div>
+          <div class="field"><label style="color:#b5b5b5;font-weight:800;font-size:12px">Tags</label><input name="tags" placeholder="destacado,promo,cupon"/></div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap">
+            <button class="btn ghost" id="mCancel" value="cancel">Cancelar</button>
+            <button class="btn primary" id="mSave" type="submit" value="save">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
